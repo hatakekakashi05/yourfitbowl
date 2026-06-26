@@ -1,15 +1,31 @@
 'use client';
 
-import { useState } from 'react';
-import { MENU_ITEMS, MENU_CATEGORIES } from '@/lib/constants';
+import { useState, useEffect } from 'react';
+import { MENU_CATEGORIES, MENU_ITEMS } from '@/lib/constants';
 import MenuCard from '@/components/MenuCard';
 
 export default function MenuPage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/menu')
+      .then(res => res.json())
+      .then(data => {
+        setItems(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setItems(MENU_ITEMS); // Fallback
+        setLoading(false);
+      });
+  }, []);
 
   const filteredBowls = activeCategory === 'all' 
-    ? MENU_ITEMS 
-    : MENU_ITEMS.filter(item => item.category === activeCategory);
+    ? items 
+    : items.filter(item => item.category === activeCategory);
 
   return (
     <main>

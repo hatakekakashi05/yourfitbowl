@@ -23,14 +23,15 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <h4>Quick Links</h4>
-            <div className="footer-links">
-              <Link href="/">Home</Link>
-              <Link href="/menu">Menu</Link>
-              <Link href="/about">About Us</Link>
-              <Link href="/contact">Contact</Link>
-            </div>
+          <div className="footer-links">
+            <h4 style={{ marginBottom: '1rem', color: '#fff' }}>Quick Links</h4>
+            <ul style={{ listStyle: 'none', padding: 0 }}>
+              <li style={{ marginBottom: '0.5rem' }}><Link href="/" style={{ color: 'var(--color-accent)' }}>Home</Link></li>
+              <li style={{ marginBottom: '0.5rem' }}><Link href="/menu" style={{ color: 'var(--color-accent)' }}>Menu</Link></li>
+              <li style={{ marginBottom: '0.5rem' }}><Link href="/subscriptions" style={{ color: 'var(--color-accent)' }}>Subscriptions</Link></li>
+              <li style={{ marginBottom: '0.5rem' }}><Link href="/about" style={{ color: 'var(--color-accent)' }}>About</Link></li>
+              <li style={{ marginBottom: '0.5rem' }}><Link href="/contact" style={{ color: 'var(--color-accent)' }}>Contact</Link></li>
+            </ul>
           </div>
 
           <div>

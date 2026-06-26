@@ -1,10 +1,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { MENU_ITEMS, TESTIMONIALS, SITE_CONFIG } from '@/lib/constants';
+import { SITE_CONFIG, TESTIMONIALS } from '@/lib/constants';
 import MenuCard from '@/components/MenuCard';
+import prisma from '@/lib/prisma';
 
-export default function Home() {
-  const popularBowls = MENU_ITEMS.filter(item => item.isPopular).slice(0, 4);
+export default async function Home() {
+  const allItems = await prisma.menuItem.findMany({
+    orderBy: { createdAt: 'desc' }
+  });
+  
+  // Get top 4 popular items, or just first 4 if none marked popular
+  const popularBowls = allItems.filter(i => i.isPopular).slice(0, 4);
+  const displayBowls = popularBowls.length > 0 ? popularBowls : allItems.slice(0, 4);
 
   return (
     <main>
@@ -96,7 +103,7 @@ export default function Home() {
           </div>
           
           <div className="bowls-grid">
-            {popularBowls.map(bowl => (
+            {displayBowls.map(bowl => (
               <MenuCard key={bowl.id} bowl={bowl} />
             ))}
           </div>

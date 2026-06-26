@@ -36,6 +36,7 @@ export default function Navbar() {
         <nav className="navbar-links">
           <Link href="/">Home</Link>
           <Link href="/menu">Menu</Link>
+          <Link href="/subscriptions">Subscriptions</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <a
@@ -61,6 +62,7 @@ export default function Navbar() {
         <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
           <Link href="/" onClick={closeMobileMenu}>Home</Link>
           <Link href="/menu" onClick={closeMobileMenu}>Menu</Link>
+          <Link href="/subscriptions" onClick={closeMobileMenu}>Subscriptions</Link>
           <Link href="/about" onClick={closeMobileMenu}>About</Link>
           <Link href="/contact" onClick={closeMobileMenu}>Contact</Link>
           <a
